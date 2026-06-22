@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problematika Dakwah - E-Book Reader</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-sidebar: #1a1c1e;
+            --bg-active: #2d3135;
+            --text-main: #f4f4f6;
+            --text-muted: #9a9ea4;
+            --accent: #d4af37; /* Gold theme matching the cover */
+            --font-sans: 'Inter', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            background-color: #f8f9fa;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: 320px;
+            background-color: var(--bg-sidebar);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid rgba(255,255,255,0.05);
+            z-index: 10;
+            box-shadow: 4px 0 20px rgba(0,0,0,0.1);
+        }
+
+        .sidebar-header {
+            padding: 30px 24px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .sidebar-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+
+        .sidebar-header p {
+            font-size: 12px;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+        .navigation {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 0;
+        }
+
+        .nav-item {
+            display: block;
+            width: 100%;
+            padding: 14px 24px;
+            background: none;
+            border: none;
+            text-align: left;
+            color: var(--text-main);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-item:hover {
+            background-color: var(--bg-active);
+            color: #fff;
+        }
+
+        .nav-item.active {
+            background-color: var(--bg-active);
+            border-left-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Dropdown Menu Accordion */
+        .dropdown-btn {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dropdown-btn::after {
+            content: '▼';
+            font-size: 10px;
+            color: var(--text-muted);
+            transition: transform 0.3s ease;
+        }
+
+        .dropdown-btn.active::after {
+            transform: rotate(-180deg);
+            color: var(--accent);
+        }
+
+        .dropdown-container {
+            max-height: 0;
+            overflow: hidden;
+            background-color: #151719;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .dropdown-container .nav-item {
+            padding-left: 40px;
+            font-size: 13.5px;
+            color: var(--text-muted);
+        }
+
+        /* Main Content / Iframe */
+        .content-area {
+            flex: 1;
+            height: 100%;
+            position: relative;
+            background-color: #fff;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background-color: #fff;
+        }
+
+        /* Custom Scrollbar for Sidebar */
+        .navigation::-webkit-scrollbar {
+            width: 4px;
+        }
+        .navigation::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.1);
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h1>Problematika Dakwah</h1>
+            <p>E-BOOK DIGITAL READER</p>
+        </div>
+        <div class="navigation">
+            <a href="cover.html" target="content-frame" class="nav-item active" onclick="setActive(this)">Halaman Sampul (Cover)</a>
+            <a href="kata_pengantar.html" target="content-frame" class="nav-item" onclick="setActive(this)">Kata Pengantar</a>
+            <a href="pendahuluan.html" target="content-frame" class="nav-item" onclick="setActive(this)">Pendahuluan</a>
+            
+            <button class="nav-item dropdown-btn" onclick="toggleDropdown(this)">Bab I: Internal Dakwah</button>
+            <div class="dropdown-container">
+                <a href="bab1_internal.html#sub1" target="content-frame" class="nav-item" onclick="setActive(this)">1. Kurangnya Pemahaman</a>
+                <a href="bab1_internal.html#sub2" target="content-frame" class="nav-item" onclick="setActive(this)">2. Perpecahan Umat</a>
+            </div>
+
+            <button class="nav-item dropdown-btn" onclick="toggleDropdown(this)">Bab II: Eksternal Dakwah</button>
+            <div class="dropdown-container">
+                <a href="bab2_eksternal.html#sub1" target="content-frame" class="nav-item" onclick="setActive(this)">1. Budaya Global & Sekularisme</a>
+                <a href="bab2_eksternal.html#sub2" target="content-frame" class="nav-item" onclick="setActive(this)">2. Media & Informasi Negatif</a>
+            </div>
+
+            <button class="nav-item dropdown-btn" onclick="toggleDropdown(this)">Bab III: Solusi Strategis</button>
+            <div class="dropdown-container">
+                <a href="bab3_solusi.html#sub1" target="content-frame" class="nav-item" onclick="setActive(this)">1. Kapasitas & Kolaborasi Da'i</a>
+                <a href="bab3_solusi.html#sub2" target="content-frame" class="nav-item" onclick="setActive(this)">2. Pendekatan Relevan & Inklusif</a>
+            </div>
+
+            <a href="tentang_penulis.html" target="content-frame" class="nav-item" onclick="setActive(this)">Tentang Penulis</a>
+        </div>
+    </div>
+
+    <div class="content-area">
+        <iframe name="content-frame" src="cover.html"></iframe>
+    </div>
+
+    <script>
+        // Fungsi Dropdown Akordion
+        function toggleDropdown(btn) {
+            btn.classList.toggle("active");
+            var dropdownContent = btn.nextElementSibling;
+            if (dropdownContent.style.maxHeight) {
+                dropdownContent.style.maxHeight = null;
+            } else {
+                dropdownContent.style.maxHeight = dropdownContent.scrollHeight + "px";
+            }
+        }
+
+        // Menandai Menu yang Aktif
+        function setActive(el) {
+            var items = document.querySelectorAll('.nav-item');
+            items.forEach(item => item.classList.remove('active'));
+            el.classList.add('active');
+        }
+    </script>
+</body>
+</html>
